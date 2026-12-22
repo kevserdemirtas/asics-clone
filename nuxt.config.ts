@@ -24,4 +24,27 @@ export default defineNuxtConfig({
       },
     },
   },
+  routeRules: {
+    // SSR — dinamik katalog ve vitrin sayfaları
+    '/': { ssr: true },
+    '/urunler': { ssr: true },
+    '/kategori/**': { ssr: true },
+    '/marka/**': { ssr: true },
+    '/urun/**': { ssr: true },
+    '/arama': { ssr: true },
+    '/kampanyalar': { ssr: true },
+
+    // SSG / Prerender — statik kurumsal sayfalar
+    '/hakkimizda': { prerender: true },
+    '/iletisim': { prerender: true },
+
+    // CSR — kullanıcıya ve oturuma özel sayfalar
+    '/favoriler': { ssr: false },
+    '/sepet': { ssr: false },
+    '/odeme': { ssr: false },
+    '/giris': { ssr: false },
+    '/kayit': { ssr: false },
+    '/hesabim': { ssr: false },
+    '/hesabim/**': { ssr: false },
+  },
 })

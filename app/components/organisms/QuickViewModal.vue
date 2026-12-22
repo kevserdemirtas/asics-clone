@@ -189,7 +189,7 @@ function handleToggleFavorite(): void {
               </div>
 
               <NuxtLink
-                :to="`/urunler/${props.product.slug}`"
+                :to="`/urun/${props.product.slug}`"
                 class="qv-modal__detail-link"
                 @click="close"
               >

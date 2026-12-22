@@ -87,7 +87,7 @@ function handleFavoriteToggle(product: Product): void {
         class="product-card"
       >
         <div class="product-card__media">
-          <NuxtLink :to="`/urunler/${product.slug}`" class="product-card__image-link">
+          <NuxtLink :to="`/urun/${product.slug}`" class="product-card__image-link">
             <BaseImage
               :src="product.thumbnail"
               :alt="product.name"
@@ -143,7 +143,7 @@ function handleFavoriteToggle(product: Product): void {
             <RatingSummary :rating="product.rating" :review-count="product.reviewCount" compact />
           </div>
 
-          <NuxtLink :to="`/urunler/${product.slug}`" class="product-card__title-link">
+          <NuxtLink :to="`/urun/${product.slug}`" class="product-card__title-link">
             <h3 class="product-card__title">{{ product.name }}</h3>
           </NuxtLink>
 

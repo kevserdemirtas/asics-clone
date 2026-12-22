@@ -23,21 +23,21 @@ const footerColumns = [
   {
     title: 'Müşteri Hizmetleri',
     links: [
-      { label: 'Sipariş Takibi', to: '/hesabim' },
-      { label: 'İade & Değişim', to: '/hesabim' },
-      { label: 'Sıkça Sorulan Sorular', to: '/urunler' },
-      { label: 'Beden Rehberi', to: '/urunler' },
-      { label: 'İletişim', to: '/hesabim' },
+      { label: 'Sipariş Takibi', to: '/hesabim/siparislerim' },
+      { label: 'Adreslerim', to: '/hesabim/adreslerim' },
+      { label: 'Ürün Arama', to: '/arama' },
+      { label: 'Favorilerim', to: '/favoriler' },
+      { label: 'İletişim', to: '/iletisim' },
     ],
   },
   {
     title: 'Kurumsal',
     links: [
-      { label: 'ASICS Hakkında', to: '/' },
-      { label: 'Sound Mind, Sound Body', to: '/' },
-      { label: 'OneASICS Üyeliği', to: '/giris' },
-      { label: 'Kampanyalar', to: '/urunler?onSale=true' },
-      { label: 'Sürdürülebilirlik', to: '/' },
+      { label: 'Hakkımızda', to: '/hakkimizda' },
+      { label: 'Sound Mind, Sound Body', to: '/hakkimizda' },
+      { label: 'OneASICS Üyeliği', to: '/kayit' },
+      { label: 'Kampanyalar', to: '/kampanyalar' },
+      { label: 'İletişim', to: '/iletisim' },
     ],
   },
 ]

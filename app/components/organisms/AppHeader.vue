@@ -63,7 +63,7 @@ watch(searchQuery, (nextVal) => {
 function handleSearchSubmit(query: string): void {
   if (!query) return
   uiStore.closeSearch()
-  navigateTo({ path: '/urunler', query: { q: query } })
+  navigateTo({ path: '/arama', query: { q: query } })
 }
 
 function toggleSearch(): void {
@@ -205,7 +205,7 @@ function handleClearSearch(): void {
               <NuxtLink
                 v-for="product in searchResults.products"
                 :key="product.id"
-                :to="`/urunler/${product.slug}`"
+                :to="`/urun/${product.slug}`"
                 class="app-header__result-item"
                 @click="uiStore.closeSearch()"
               >
@@ -219,7 +219,7 @@ function handleClearSearch(): void {
                 <BasePrice :amount="product.price" size="sm" tone="primary" />
               </NuxtLink>
               <NuxtLink
-                :to="{ path: '/urunler', query: { q: searchQuery.trim() } }"
+                :to="{ path: '/arama', query: { q: searchQuery.trim() } }"
                 class="app-header__result-all"
                 @click="uiStore.closeSearch()"
               >

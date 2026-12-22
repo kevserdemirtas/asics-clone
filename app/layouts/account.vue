@@ -13,8 +13,8 @@ const { displayName, user, logout } = useAuth()
 
 const accountLinks = [
   { label: 'Hesap Özeti', to: '/hesabim', icon: 'user' as const },
-  { label: 'Siparişlerim', to: '/hesabim/siparisler', icon: 'package' as const },
-  { label: 'Adreslerim', to: '/hesabim/adresler', icon: 'truck' as const },
+  { label: 'Siparişlerim', to: '/hesabim/siparislerim', icon: 'package' as const },
+  { label: 'Adreslerim', to: '/hesabim/adreslerim', icon: 'truck' as const },
   { label: 'Favorilerim', to: '/favoriler', icon: 'heart' as const },
 ]
 
