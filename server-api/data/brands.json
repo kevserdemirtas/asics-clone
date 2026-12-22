@@ -1,0 +1,98 @@
+[
+  {
+    "id": "brand-01",
+    "name": "ASICS",
+    "slug": "asics",
+    "description": "Sağlıklı bedende sağlıklı zihin felsefesiyle geliştirilen Japon performans koşu markası.",
+    "logo": "https://placehold.co/240x80/001E62/FFFFFF?text=ASICS",
+    "country": "Japonya",
+    "foundedYear": 1949,
+    "website": "https://www.asics.com",
+    "isFeatured": true,
+    "productCount": 41
+  },
+  {
+    "id": "brand-02",
+    "name": "Nike",
+    "slug": "nike",
+    "description": "Yenilikçi köpük ve karbon plaka teknolojileriyle dünya çapında koşu ve antrenman öncüsü.",
+    "logo": "https://placehold.co/240x80/111111/FFFFFF?text=NIKE",
+    "country": "ABD",
+    "foundedYear": 1964,
+    "website": "https://www.nike.com",
+    "isFeatured": true,
+    "productCount": 14
+  },
+  {
+    "id": "brand-03",
+    "name": "Adidas",
+    "slug": "adidas",
+    "description": "Lightstrike ve Boost orta tabanlarıyla performans ve sokak stilini birleştiren spor markası.",
+    "logo": "https://placehold.co/240x80/1F2937/FFFFFF?text=ADIDAS",
+    "country": "Almanya",
+    "foundedYear": 1949,
+    "website": "https://www.adidas.com",
+    "isFeatured": true,
+    "productCount": 11
+  },
+  {
+    "id": "brand-04",
+    "name": "New Balance",
+    "slug": "new-balance",
+    "description": "Fresh Foam X ve FuelCell teknolojileriyle konfor ve hız odaklı koşu koleksiyonları.",
+    "logo": "https://placehold.co/240x80/991B1B/FFFFFF?text=NEW+BALANCE",
+    "country": "ABD",
+    "foundedYear": 1906,
+    "website": "https://www.newbalance.com",
+    "isFeatured": true,
+    "productCount": 11
+  },
+  {
+    "id": "brand-05",
+    "name": "Hoka",
+    "slug": "hoka",
+    "description": "Maksimum yastıklama ve hafif meta-rocker geometrisiyle ultra maraton ve yol koşusu uzmanı.",
+    "logo": "https://placehold.co/240x80/0369A1/FFFFFF?text=HOKA",
+    "country": "Fransa / ABD",
+    "foundedYear": 2009,
+    "website": "https://www.hoka.com",
+    "isFeatured": true,
+    "productCount": 8
+  },
+  {
+    "id": "brand-06",
+    "name": "Saucony",
+    "slug": "saucony",
+    "description": "Endorphin serisi ve PWRRUN köpükleriyle koşuculara özel mühendislik sunan marka.",
+    "logo": "https://placehold.co/240x80/0F766E/FFFFFF?text=SAUCONY",
+    "country": "ABD",
+    "foundedYear": 1898,
+    "website": "https://www.saucony.com",
+    "isFeatured": false,
+    "productCount": 5
+  },
+  {
+    "id": "brand-07",
+    "name": "Brooks",
+    "slug": "brooks",
+    "description": "Yalnızca koşuya odaklanan, DNA Loft yastıklama teknolojisiyle öne çıkan marka.",
+    "logo": "https://placehold.co/240x80/1D4ED8/FFFFFF?text=BROOKS",
+    "country": "ABD",
+    "foundedYear": 1914,
+    "website": "https://www.brooksrunning.com",
+    "isFeatured": false,
+    "productCount": 4
+  },
+  {
+    "id": "brand-08",
+    "name": "Mizuno",
+    "slug": "mizuno",
+    "description": "Wave plaka ve Enerzy köpük mirasıyla dayanıklı Japon koşu ve salon sporları markası.",
+    "logo": "https://placehold.co/240x80/1E3A8A/FFFFFF?text=MIZUNO",
+    "country": "Japonya",
+    "foundedYear": 1906,
+    "website": "https://www.mizuno.com",
+    "isFeatured": false,
+    "productCount": 6
+  }
+]

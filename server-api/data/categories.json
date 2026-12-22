@@ -1,0 +1,122 @@
+[
+  {
+    "id": "cat-01",
+    "name": "Yol Koşu Ayakkabıları",
+    "slug": "yol-kosu-ayakkabilari",
+    "description": "Asfalt ve sert zeminler için yüksek yastıklamalı ve enerji dönüşümlü koşu ayakkabıları.",
+    "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80",
+    "icon": "footprints",
+    "parentId": null,
+    "displayOrder": 1,
+    "isFeatured": true,
+    "productCount": 18
+  },
+  {
+    "id": "cat-02",
+    "name": "Patika & Trail Koşusu",
+    "slug": "patika-trail-kosusu",
+    "description": "Zorlu arazi, toprak ve taşlık parkurlar için üstün tutuşlu trail ayakkabıları.",
+    "image": "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=900&q=80",
+    "icon": "mountain",
+    "parentId": null,
+    "displayOrder": 2,
+    "isFeatured": true,
+    "productCount": 12
+  },
+  {
+    "id": "cat-03",
+    "name": "Yarış & Karbon Plakalı",
+    "slug": "yaris-karbon-plakali",
+    "description": "Maraton ve yarı maratonlarda kişisel rekor hedefleyenler için karbon plakalı modeller.",
+    "image": "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=900&q=80",
+    "icon": "zap",
+    "parentId": null,
+    "displayOrder": 3,
+    "isFeatured": true,
+    "productCount": 10
+  },
+  {
+    "id": "cat-04",
+    "name": "Antrenman & Fitness",
+    "slug": "antrenman-fitness",
+    "description": "Salon, HIIT, fonksiyonel antrenman ve günlük egzersizler için dengeli spor ayakkabılar.",
+    "image": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80",
+    "icon": "dumbbell",
+    "parentId": null,
+    "displayOrder": 4,
+    "isFeatured": true,
+    "productCount": 8
+  },
+  {
+    "id": "cat-05",
+    "name": "Tenis & Kort Sporları",
+    "slug": "tenis-kort-sporlari",
+    "description": "Sert ve toprak kortta yanal denge ve dayanıklılık sunan tenis ayakkabıları.",
+    "image": "https://images.unsplash.com/photo-1554068865-24cecd4e34b8?auto=format&fit=crop&w=900&q=80",
+    "icon": "trophy",
+    "parentId": null,
+    "displayOrder": 5,
+    "isFeatured": true,
+    "productCount": 8
+  },
+  {
+    "id": "cat-06",
+    "name": "Voleybol & Salon Sporları",
+    "slug": "voleybol-salon-sporlari",
+    "description": "Yüksek sıçrama desteği ve iz bırakmayan taban yapısıyla salon sporları modelleri.",
+    "image": "https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&w=900&q=80",
+    "icon": "activity",
+    "parentId": null,
+    "displayOrder": 6,
+    "isFeatured": false,
+    "productCount": 6
+  },
+  {
+    "id": "cat-07",
+    "name": "Sportstyle & Günlük",
+    "slug": "sportstyle-gunluk",
+    "description": "Retro koşu mirasından ilham alan, şehir hayatına uyumlu konforlu sneaker modelleri.",
+    "image": "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=900&q=80",
+    "icon": "sparkles",
+    "parentId": null,
+    "displayOrder": 7,
+    "isFeatured": true,
+    "productCount": 10
+  },
+  {
+    "id": "cat-08",
+    "name": "Koşu Tişört & Üst Giyim",
+    "slug": "kosu-tisort-ust-giyim",
+    "description": "Nefes alabilen, ter uzaklaştırıcı teknik koşu tişörtleri, atletler ve ceketler.",
+    "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80",
+    "icon": "shirt",
+    "parentId": null,
+    "displayOrder": 8,
+    "isFeatured": false,
+    "productCount": 10
+  },
+  {
+    "id": "cat-09",
+    "name": "Tayt, Şort & Alt Giyim",
+    "slug": "tayt-sort-alt-giyim",
+    "description": "Sürtünmeyi azaltan esnek kumaşlarla üretilmiş koşu şortları, taytlar ve eşofman altları.",
+    "image": "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?auto=format&fit=crop&w=900&q=80",
+    "icon": "layers",
+    "parentId": null,
+    "displayOrder": 9,
+    "isFeatured": false,
+    "productCount": 10
+  },
+  {
+    "id": "cat-10",
+    "name": "Koşu Aksesuarları",
+    "slug": "kosu-aksesuarlari",
+    "description": "Performans çorapları, koşu şapkaları, bel çantaları ve matara çözümleri.",
+    "image": "https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&w=900&q=80",
+    "icon": "watch",
+    "parentId": null,
+    "displayOrder": 10,
+    "isFeatured": false,
+    "productCount": 8
+  }
+]

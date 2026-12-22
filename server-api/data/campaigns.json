@@ -1,0 +1,145 @@
+[
+  {
+    "id": "camp-01",
+    "title": "Kış Koşu Sezonu İndirimi",
+    "slug": "kis-kosu-sezonu-indirimi",
+    "subtitle": "Seçili yol ve patika ayakkabılarında %30’a varan fırsat",
+    "description": "Soğuk havalarda antrenman temposunu düşürmeyin. GEL-KAYANO, GEL-NIMBUS, Clifton ve Pegasus serilerinde özel sezon indirimleri.",
+    "badgeText": "%30 İNDİRİM",
+    "discountType": "percentage",
+    "discountValue": 30,
+    "minCartAmount": 0,
+    "couponCode": "KIS30",
+    "targetCategorySlugs": [
+      "yol-kosu-ayakkabilari",
+      "patika-trail-kosusu"
+    ],
+    "targetBrandSlugs": [
+      "asics",
+      "hoka",
+      "nike"
+    ],
+    "image": "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=1200&q=80",
+    "startDate": "2026-11-15T00:00:00.000Z",
+    "endDate": "2027-01-31T23:59:59.000Z",
+    "isActive": true
+  },
+  {
+    "id": "camp-02",
+    "title": "Maraton Hazırlık Paketi",
+    "slug": "maraton-hazirlik-paketi",
+    "subtitle": "Karbon plakalı yarış ayakkabısı + koşu çorabında 500 TL indirim",
+    "description": "METASPEED, Vaporfly ve Adios Pro serileri ile yarış gününe hazır olun. Sepette 5000 TL üzeri alışverişlerde anında indirim.",
+    "badgeText": "500 TL HEDİYE",
+    "discountType": "fixed_amount",
+    "discountValue": 500,
+    "minCartAmount": 5000,
+    "couponCode": "MARATON500",
+    "targetCategorySlugs": [
+      "yaris-karbon-plakali",
+      "kosu-aksesuarlari"
+    ],
+    "targetBrandSlugs": [
+      "asics",
+      "nike",
+      "adidas",
+      "saucony"
+    ],
+    "image": "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1200&q=80",
+    "startDate": "2026-12-01T00:00:00.000Z",
+    "endDate": "2027-02-28T23:59:59.000Z",
+    "isActive": true
+  },
+  {
+    "id": "camp-03",
+    "title": "Ücretsiz Hızlı Kargo",
+    "slug": "ucretsiz-hizli-kargo",
+    "subtitle": "2500 TL ve üzeri tüm siparişlerde kargo bizden",
+    "description": "Türkiye genelinde aynı gün kargoya teslim avantajı ile spor ekipmanlarınız kapınızda.",
+    "badgeText": "ÜCRETSİZ KARGO",
+    "discountType": "free_shipping",
+    "discountValue": 0,
+    "minCartAmount": 2500,
+    "couponCode": null,
+    "targetCategorySlugs": [],
+    "targetBrandSlugs": [],
+    "image": "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1200&q=80",
+    "startDate": "2026-01-01T00:00:00.000Z",
+    "endDate": "2027-12-31T23:59:59.000Z",
+    "isActive": true
+  },
+  {
+    "id": "camp-04",
+    "title": "Teknik Giyimde 2 Al 1 Öde Değil, %20 Sepette",
+    "slug": "teknik-giyim-sepet-indirimi",
+    "subtitle": "Koşu tişörtü, tayt ve şort alışverişlerinde ekstra %20",
+    "description": "Nefes alabilen, dikişsiz ve reflektif koşu giyim koleksiyonunda sepette ekstra %20 avantajı yakalayın.",
+    "badgeText": "EKSTRA %20",
+    "discountType": "percentage",
+    "discountValue": 20,
+    "minCartAmount": 2000,
+    "couponCode": "GIYIM20",
+    "targetCategorySlugs": [
+      "kosu-tisort-ust-giyim",
+      "tayt-sort-alt-giyim"
+    ],
+    "targetBrandSlugs": [
+      "asics",
+      "nike",
+      "adidas",
+      "new-balance"
+    ],
+    "image": "https://images.unsplash.com/photo-1486218119243-13883505764c?auto=format&fit=crop&w=1200&q=80",
+    "startDate": "2026-12-10T00:00:00.000Z",
+    "endDate": "2027-01-15T23:59:59.000Z",
+    "isActive": true
+  },
+  {
+    "id": "camp-05",
+    "title": "Kort Sezonu Fırsatı",
+    "slug": "kort-sezonu-firsati",
+    "subtitle": "Tenis ve voleybol ayakkabılarında %15 indirim",
+    "description": "GEL-RESOLUTION 9 ve SKY ELITE FF 3 başta olmak üzere seçili salon ve kort modellerinde özel indirim.",
+    "badgeText": "%15 İNDİRİM",
+    "discountType": "percentage",
+    "discountValue": 15,
+    "minCartAmount": 3000,
+    "couponCode": "KORT15",
+    "targetCategorySlugs": [
+      "tenis-kort-sporlari",
+      "voleybol-salon-sporlari"
+    ],
+    "targetBrandSlugs": [
+      "asics",
+      "mizuno"
+    ],
+    "image": "https://images.unsplash.com/photo-1554068865-24cecd4e34b8?auto=format&fit=crop&w=1200&q=80",
+    "startDate": "2026-12-01T00:00:00.000Z",
+    "endDate": "2027-03-01T23:59:59.000Z",
+    "isActive": true
+  },
+  {
+    "id": "camp-06",
+    "title": "Sonbahar Trail Günleri (Sona Erdi)",
+    "slug": "sonbahar-trail-gunleri",
+    "subtitle": "Patika koşu koleksiyonunda geçmiş sezon fırsatı",
+    "description": "Bu kampanya sona ermiştir; güncel indirimler için Kış Koşu Sezonu kampanyasını inceleyebilirsiniz.",
+    "badgeText": "SONA ERDİ",
+    "discountType": "percentage",
+    "discountValue": 25,
+    "minCartAmount": 3500,
+    "couponCode": "TRAIL25",
+    "targetCategorySlugs": [
+      "patika-trail-kosusu"
+    ],
+    "targetBrandSlugs": [
+      "asics",
+      "hoka",
+      "saucony"
+    ],
+    "image": "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=1200&q=80",
+    "startDate": "2026-09-01T00:00:00.000Z",
+    "endDate": "2026-10-31T23:59:59.000Z",
+    "isActive": false
+  }
+]
