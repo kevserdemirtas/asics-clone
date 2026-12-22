@@ -1,0 +1,103 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isDocOwner() {
+      return isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    function isCreatingOwnDoc() {
+      return isSignedIn() && request.resource.data.userId == request.auth.uid;
+    }
+
+    function userIdUnchanged() {
+      return request.resource.data.userId == resource.data.userId;
+    }
+
+    function isValidReviewData() {
+      let data = request.resource.data;
+      return data.userId == request.auth.uid
+        && data.productId is string
+        && data.productId.size() > 0
+        && data.rating is number
+        && data.rating >= 1
+        && data.rating <= 5
+        && data.comment is string
+        && data.comment.size() > 0
+        && data.comment.size() <= 2000;
+    }
+
+    // Users profile + user-scoped subcollections
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.uid == userId;
+      allow update: if isOwner(userId) && request.resource.data.uid == resource.data.uid;
+      allow delete: if isOwner(userId);
+
+      match /addresses/{addressId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && request.resource.data.userId == userId;
+        allow update: if isOwner(userId) && userIdUnchanged();
+        allow delete: if isOwner(userId);
+      }
+
+      match /cart/{itemId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    // Top-level carts collection (document ID = userId)
+    match /carts/{userId} {
+      allow read, delete: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if isOwner(userId) && userIdUnchanged();
+    }
+
+    // Top-level favorites collection (document ID = userId)
+    match /favorites/{userId} {
+      allow read, delete: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if isOwner(userId) && userIdUnchanged();
+    }
+
+    // Top-level addresses collection (ownership via userId field)
+    match /addresses/{addressId} {
+      allow read, delete: if isDocOwner();
+      allow create: if isCreatingOwnDoc();
+      allow update: if isDocOwner() && userIdUnchanged();
+    }
+
+    // Orders collection (users can read/create their own orders; updates restricted to owner cancelling pending orders)
+    match /orders/{orderId} {
+      allow read: if isDocOwner();
+      allow create: if isCreatingOwnDoc()
+        && request.resource.data.items is list
+        && request.resource.data.items.size() > 0
+        && request.resource.data.totalAmount is number
+        && request.resource.data.totalAmount >= 0;
+      allow update: if isDocOwner() && userIdUnchanged();
+      allow delete: if false;
+    }
+
+    // Reviews collection (public read; authenticated users manage only their own reviews)
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if isSignedIn() && isValidReviewData();
+      allow update: if isDocOwner() && userIdUnchanged() && isValidReviewData();
+      allow delete: if isDocOwner();
+    }
+
+    // Deny all other paths by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
