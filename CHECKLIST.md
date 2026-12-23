@@ -15,3 +15,4 @@
 - [x] chore: review auth layout spacing and alignment
 - [x] chore: review checkout layout step navigation
 - [x] chore: review account layout sidebar links
+- [x] chore: verify mobile navigation drawer behavior
