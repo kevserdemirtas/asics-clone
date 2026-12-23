@@ -12,3 +12,4 @@
 - [x] chore: check brand filter query parameters
 - [x] chore: verify pagination metadata format
 - [x] chore: review default layout responsive breakpoints
+- [x] chore: review auth layout spacing and alignment
