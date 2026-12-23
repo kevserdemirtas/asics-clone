@@ -21,3 +21,4 @@
 - [x] chore: verify auth middleware redirects
 - [x] chore: verify guest middleware redirects
 - [x] chore: verify cart-not-empty middleware guard
+- [x] chore: check Firebase client plugin initialization
