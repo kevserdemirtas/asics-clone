@@ -7,3 +7,4 @@
 - [x] docs: verify SSG prerender routes list
 - [x] docs: verify CSR auth and cart routes
 - [x] chore: review Express mock API endpoint list
+- [x] chore: verify 100 product seed entries in mock API
