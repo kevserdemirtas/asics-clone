@@ -28,3 +28,4 @@
 - [x] chore: review custom error.vue 404 handling
 - [x] chore: verify sifre-sifirla.vue form validation
 - [x] chore: verify siparis-onayi.vue order summary display
+- [x] chore: verify hesabim/yorumlarim.vue route path
