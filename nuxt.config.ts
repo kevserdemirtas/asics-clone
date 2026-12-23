@@ -37,6 +37,10 @@ export default defineNuxtConfig({
     // SSG / Prerender — statik kurumsal sayfalar
     '/hakkimizda': { prerender: true },
     '/iletisim': { prerender: true },
+    '/sss': { prerender: true },
+    '/gizlilik-politikasi': { prerender: true },
+    '/iade-kosullari': { prerender: true },
+    '/kullanim-kosullari': { prerender: true },
 
     // CSR — kullanıcıya ve oturuma özel sayfalar
     '/favoriler': { ssr: false },
@@ -46,5 +50,21 @@ export default defineNuxtConfig({
     '/kayit': { ssr: false },
     '/hesabim': { ssr: false },
     '/hesabim/**': { ssr: false },
+    '/sifre-sifirla': { ssr: false },
+    '/siparis-onayi': { ssr: false },
+  },
+  nitro: {
+    prerender: {
+      crawlLinks: false,
+      failOnError: false,
+      routes: [
+        '/hakkimizda',
+        '/iletisim',
+        '/sss',
+        '/gizlilik-politikasi',
+        '/iade-kosullari',
+        '/kullanim-kosullari',
+      ],
+    },
   },
 })
