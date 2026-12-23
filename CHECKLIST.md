@@ -30,3 +30,4 @@
 - [x] chore: verify siparis-onayi.vue order summary display
 - [x] chore: verify hesabim/yorumlarim.vue route path
 - [x] chore: check SSG build output for hakkimizda
+- [x] chore: check SSG build output for iletisim and sss
