@@ -32,3 +32,4 @@
 - [x] chore: check SSG build output for hakkimizda
 - [x] chore: check SSG build output for iletisim and sss
 - [x] chore: check SSG build output for policy pages
+- [x] docs: verify AI-LOG.md meets 10 entry requirement
