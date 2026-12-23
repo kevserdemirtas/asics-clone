@@ -1,27 +1,53 @@
 # ASICS E-Ticaret Klonu
 
-Nuxt 3, Vue 3 (Composition API), TypeScript (`strict`), Pinia, Express mock API ve Firebase (Auth/Firestore) ile Atomic Design prensiplerine uygun olarak geliştirilmiş e-ticaret web uygulaması.
+Web Programlama dersi dönem projesi kapsamında geliştirilmiş, **asics.com.tr** referanslı e-ticaret ön yüz klonudur.
 
-## Özellikler
-- **Atomic Design Mimarisi:** 15 Atom, 12 Molecule, 11 Organism (toplam 38 bileşen) ve 4 Layout.
-- **17 Sayfa (Türkçe Rotalar):** Ana vitrin, ürün listeleme/filtreleme, kategori, marka, ürün detay, canlı arama, kampanyalar, favoriler, sepet, ödeme, giriş/kayıt, hesabım (özet, siparişlerim, adreslerim), hakkımızda ve iletişim.
-- **Render Stratejisi (SSR / SSG / CSR):** `nuxt.config.ts` üzerinde `routeRules` ile sayfa bazlı yapılandırma.
-- **Mock API & State Yönetimi:** Express (port `3001`) üzerinde 100 ürünlük REST API; Pinia Setup Store ve route middleware (`auth`, `guest`, `cart-not-empty`).
-- **Güvenlik:** Firebase Auth ve `firestore.rules` erişim kuralları.
+## Hedef Site Seçim Gerekçesi
+ASICS Türkiye; geniş ürün kataloğu, çoklu filtreleme, kategori/marka hiyerarşisi ve koşu odaklı sade arayüzü ile Atomic Design ve SSR/SSG/CSR ayrımını uygulamak için uygun bir e-ticaret yapısı sunar.
+
+## Teknoloji Yığını
+- **Framework:** Nuxt 3, Vue 3 (Composition API, `<script setup lang="ts">`)
+- **Dil:** TypeScript (`strict: true`)
+- **State Yönetimi:** Pinia (`auth`, `cart`, `favorites`, `catalog`, `ui`)
+- **Mock API:** Express (`server-api/`, port `3001`, 100 ürün)
+- **Bulut Veritabanı & Auth:** Firebase Authentication & Cloud Firestore (`firestore.rules`)
+
+## Klasör Yapısı
+- `app/components/` (`atoms`, `molecules`, `organisms`)
+- `app/layouts/` (`default`, `auth`, `checkout`, `account`)
+- `app/pages/` (24 Türkçe rotalı sayfa)
+- `app/stores/`, `app/composables/`, `app/middleware/`, `app/plugins/`, `app/utils/`
+- `server-api/` (Express mock API ve JSON verileri)
+- `types/` (Merkezi TypeScript tipleri)
+
+## Sayfa - Render Modu Tablosu
+| Mod | Sayfalar | Gerekçe |
+|---|---|---|
+| **SSR** | `/`, `/urunler`, `/kategori/**`, `/marka/**`, `/urun/**`, `/arama`, `/kampanyalar` | SEO ve dinamik içerik |
+| **SSG (Prerender)** | `/hakkimizda`, `/iletisim`, `/sss`, `/gizlilik-politikasi`, `/iade-kosullari`, `/kullanim-kosullari` | Nadiren değişen kurumsal/bilgi sayfaları |
+| **CSR (`ssr: false`)** | `/favoriler`, `/sepet`, `/odeme`, `/siparis-onayi`, `/giris`, `/kayit`, `/sifre-sifirla`, `/hesabim/**` | Kullanıcıya özel ve oturum gerektiren ekranlar |
 
 ## Kurulum ve Çalıştırma
 ```bash
-# Bağımlılıkları yükle
 npm install
 
-# 1. Terminal: Express Mock API (port 3001)
+# 1. Terminal (Express Mock API - port 3001)
 npm run api
 
-# 2. Terminal: Nuxt Geliştirme Sunucusu (port 3000)
+# 2. Terminal (Nuxt Dev - port 3000)
 npm run dev
+```
 
+## Build ve Static Generate
+```bash
+npm run build
+npx nuxt generate
+```
 
-## ÖĞRENCİ
+## Notlar ve Kapsam Dışı Kısımlar
+- Ödeme, kargo ve stok güncelleme süreçleri eğitim projesi kapsamında simüle edilmektedir.
+- Firebase bağlantısı için `.env.example` dosyasındaki ortam değişkenlerinin yerel `.env` dosyasında tanımlanması gerekir.
+
+## Hazırlayan
 - **Ad Soyad:** Kevser Demirtaş
 - **Öğrenci No:** 190101061
-
