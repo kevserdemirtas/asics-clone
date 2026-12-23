@@ -34,3 +34,4 @@
 - [x] chore: check SSG build output for policy pages
 - [x] docs: verify AI-LOG.md meets 10 entry requirement
 - [x] docs: review README.md setup and build instructions
+- [x] docs: finalize project submission checklist
