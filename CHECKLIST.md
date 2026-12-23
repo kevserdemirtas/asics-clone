@@ -26,3 +26,4 @@
 - [x] chore: verify .env.example template keys
 - [x] chore: confirm .gitignore excludes .env and .output
 - [x] chore: review custom error.vue 404 handling
+- [x] chore: verify sifre-sifirla.vue form validation
