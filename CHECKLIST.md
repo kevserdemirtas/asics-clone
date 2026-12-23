@@ -19,3 +19,4 @@
 - [x] chore: check cart store persistence behavior
 - [x] chore: check favorites store toggle logic
 - [x] chore: verify auth middleware redirects
+- [x] chore: verify guest middleware redirects
