@@ -16,3 +16,4 @@
 - [x] chore: review checkout layout step navigation
 - [x] chore: review account layout sidebar links
 - [x] chore: verify mobile navigation drawer behavior
+- [x] chore: check cart store persistence behavior
