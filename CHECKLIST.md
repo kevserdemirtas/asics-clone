@@ -4,3 +4,4 @@
 - [x] chore: check strict TypeScript compiler options
 - [x] docs: document Pinia store responsibilities
 - [x] docs: verify SSR routes configuration
+- [x] docs: verify SSG prerender routes list
