@@ -18,3 +18,4 @@
 - [x] chore: verify mobile navigation drawer behavior
 - [x] chore: check cart store persistence behavior
 - [x] chore: check favorites store toggle logic
+- [x] chore: verify auth middleware redirects
