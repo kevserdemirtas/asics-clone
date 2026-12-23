@@ -24,3 +24,4 @@
 - [x] chore: check Firebase client plugin initialization
 - [x] chore: review Firestore security rules
 - [x] chore: verify .env.example template keys
+- [x] chore: confirm .gitignore excludes .env and .output
