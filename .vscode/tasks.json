@@ -1,0 +1,78 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Nuxt Dev Server",
+			"type": "shell",
+			"command": "npm run dev",
+			"args": [
+				"--",
+				"--host",
+				"localhost"
+			],
+			"options": {
+				"shell": {
+					"executable": "C:\\Windows\\System32\\cmd.exe",
+					"args": [
+						"/d",
+						"/c"
+					]
+				}
+			},
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Restart Nuxt Clean",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"$p = Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*asics-clone*nuxti.mjs*dev*' } | Select-Object -ExpandProperty ProcessId; if ($p) { Stop-Process -Id $p -Force -ErrorAction SilentlyContinue }; Remove-Item .nuxt -Recurse -Force -ErrorAction SilentlyContinue; npm run dev -- --host localhost"
+			],
+			"options": {
+				"shell": {
+					"executable": "C:\\Windows\\System32\\cmd.exe",
+					"args": [
+						"/d",
+						"/c"
+					]
+				}
+			},
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Restart Express API",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"$p = Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*server-api/index.js*' } | Select-Object -First 1 -ExpandProperty ProcessId; if ($p) { Stop-Process -Id $p -Force -ErrorAction SilentlyContinue }; Start-Process -FilePath 'node' -ArgumentList 'server-api/index.js' -WorkingDirectory 'C:\\Users\\kevse\\Desktop\\asics-clone'"
+			],
+			"options": {
+				"shell": {
+					"executable": "C:\\Windows\\System32\\cmd.exe",
+					"args": ["/d", "/c"]
+				}
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Nuxt Dev Server",
+			"type": "shell",
+			"command": "npm run dev",
+			"args": [
+				"--",
+				"--host",
+				"localhost"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}

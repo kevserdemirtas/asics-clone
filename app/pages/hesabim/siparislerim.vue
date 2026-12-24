@@ -1,4 +1,11 @@
 <script setup lang="ts">
+import { collection, getDocs, query, where } from 'firebase/firestore'
+import { ref, watch } from 'vue'
+import type { Order } from '~~/types'
+import { useAuth } from '~/composables/useAuth'
+import { useToast } from '~/composables/useToast'
+import { getFirebaseErrorMessage } from '~/utils/firebaseErrors'
+
 definePageMeta({
   layout: 'account',
   middleware: ['auth']
@@ -15,13 +22,96 @@ interface OrderSummary {
 }
 
 const orders = ref<OrderSummary[]>([])
+const loading = ref(true)
+const loadError = ref('')
+const nuxtApp = useNuxtApp()
+const auth = useAuth()
+const toast = useToast()
+
+function isOrderRecord(value: unknown): value is Pick<Order, 'orderNumber' | 'status' | 'totalAmount' | 'createdAt' | 'items'> {
+  if (typeof value !== 'object' || value === null) return false
+  const data = value as Record<string, unknown>
+  return typeof data.orderNumber === 'string'
+    && typeof data.status === 'string'
+    && typeof data.totalAmount === 'number'
+    && typeof data.createdAt === 'string'
+    && Array.isArray(data.items)
+}
+
+async function loadOrders(userId: string | null): Promise<void> {
+  orders.value = []
+  loadError.value = ''
+  if (!userId) {
+    loading.value = false
+    return
+  }
+
+  const db = import.meta.client ? nuxtApp.$firebase?.db : null
+  if (!db) {
+    console.error('[siparislerim] Firestore başlatılamadığı için siparişler yüklenemedi.')
+    loadError.value = 'Siparişler şu anda yüklenemiyor.'
+    loading.value = false
+    return
+  }
+
+  loading.value = true
+  try {
+    const ordersQuery = query(collection(db, 'orders'), where('userId', '==', userId))
+    const snapshot = await getDocs(ordersQuery)
+    if (auth.userId.value !== userId) return
+
+    orders.value = snapshot.docs.flatMap((orderDocument) => {
+      const data: unknown = orderDocument.data()
+      if (!isOrderRecord(data)) {
+        console.error(`[siparislerim] Geçersiz sipariş belgesi atlandı: ${orderDocument.id}`)
+        return []
+      }
+
+      const createdAt = new Date(data.createdAt)
+      if (Number.isNaN(createdAt.getTime())) {
+        console.error(`[siparislerim] Geçersiz sipariş tarihi atlandı: ${orderDocument.id}`)
+        return []
+      }
+
+      return [{
+        id: data.orderNumber || orderDocument.id,
+        date: new Intl.DateTimeFormat('tr-TR').format(createdAt),
+        status: data.status,
+        total: data.totalAmount,
+        itemCount: data.items.length,
+        sortTime: createdAt.getTime(),
+      }]
+    }).sort((a, b) => b.sortTime - a.sortTime)
+      .map(({ sortTime: _sortTime, ...order }) => order)
+  } catch (err) {
+    console.error('[siparislerim] Firestore sipariş okuma hatası:', err)
+    loadError.value = getFirebaseErrorMessage(err, 'Siparişler yüklenirken bir hata oluştu.')
+    toast.error(loadError.value)
+  } finally {
+    loading.value = false
+  }
+}
+
+watch(
+  () => auth.userId.value,
+  (userId) => void loadOrders(userId),
+  { immediate: true },
+)
 </script>
 
 <template>
   <section class="orders-page">
     <h1 class="page-title">Siparişlerim</h1>
 
-    <div v-if="orders.length === 0" class="empty-box">
+    <div v-if="loading" class="empty-box" role="status">
+      <p>Siparişler yükleniyor…</p>
+    </div>
+
+    <div v-else-if="loadError" class="empty-box" role="alert">
+      <p>{{ loadError }}</p>
+    </div>
+
+    <div v-else-if="orders.length === 0" class="empty-box">
       <p>Henüz tamamlanmış bir siparişiniz bulunmuyor.</p>
       <NuxtLink to="/urunler" class="cta-link">Alışverişe Başla</NuxtLink>
     </div>

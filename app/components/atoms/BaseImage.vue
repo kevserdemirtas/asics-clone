@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { nextTick, onMounted, ref, watch } from 'vue'
 import BaseIcon from './BaseIcon.vue'
 
 const props = withDefaults(
@@ -21,13 +21,35 @@ const props = withDefaults(
 
 const isLoaded = ref(false)
 const hasError = ref(false)
+const imageElement = ref<HTMLImageElement | null>(null)
+
+function syncImageState(): void {
+  const image = imageElement.value
+  if (!image?.complete) return
+
+  if (image.naturalWidth > 0) {
+    isLoaded.value = true
+    hasError.value = false
+  } else {
+    isLoaded.value = false
+    hasError.value = true
+  }
+}
+
+onMounted(async () => {
+  await nextTick()
+  syncImageState()
+})
 
 watch(
   () => props.src,
-  () => {
+  async () => {
     isLoaded.value = false
     hasError.value = false
+    await nextTick()
+    syncImageState()
   },
+  { flush: 'post' },
 )
 </script>
 
@@ -44,6 +66,7 @@ watch(
       <BaseIcon name="package" :size="28" color="var(--color-text-muted)" />
     </div>
     <img
+      ref="imageElement"
       v-else
       :src="props.src"
       :alt="props.alt"
